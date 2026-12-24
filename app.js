@@ -226,7 +226,7 @@ function initHotDOM() {
     img.draggable = false;
     // Tap/click on a queued model switches smoothly one step forward!
     img.addEventListener("click", () => {
-      if (isAnimating || suppressTapAfterDrag) return;
+      if (isAnimating) return;
       const slotIdx = (idx - activeIndex + PRODUCTS.length) % PRODUCTS.length;
       if (slotIdx === 1 || slotIdx === 2) {
         transitionHot("next");
@@ -526,123 +526,8 @@ window.addEventListener("resize", () => {
   }, 80);
 });
 
-/* Boot */
-let suppressTapAfterDrag = false;
-
-/**
- * Smooth finger/touch & pointer swipe switching (one look at a time)
- * on both the HOT stage and the right product panel.
- * Supports subtle live rubber-band drag follow + velocity flick detection.
- */
-function initHotSwipe() {
-  const hotPanel = document.getElementById("hotPanel");
-  const targets = [hotStage, hotPanel];
-
-  const SWIPE_THRESHOLD = 48; // px horizontal drag to switch
-  const VELOCITY_THRESHOLD = 0.32; // px/ms quick flick to switch
-
-  let pointerActive = false;
-  let pointerId = null;
-  let startX = 0;
-  let startY = 0;
-  let startTime = 0;
-  let lockedAxis = null; // "x" | "y" | null
-  let dragTarget = null;
-  let currentDx = 0;
-
-  function resetDragVisuals(animate = true) {
-    if (animate) {
-      gsap.to(hotModelsLayer, { x: 0, duration: 0.28, ease: "power2.out", overwrite: "auto" });
-      gsap.to(slideEls[activeIndex], { xPercent: 0, duration: 0.28, ease: "power2.out", overwrite: "auto" });
-    } else {
-      gsap.set(hotModelsLayer, { x: 0 });
-    }
-    hotStage.classList.remove("is-dragging");
-  }
-
-  function onPointerDown(e) {
-    // Only primary mouse button or touch/pen; never intercept interactive buttons/links/inputs
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (isAnimating) return;
-    if (e.target.closest("button, a, input, textarea, label")) return;
-
-    pointerActive = true;
-    pointerId = e.pointerId;
-    dragTarget = e.currentTarget;
-    startX = e.clientX;
-    startY = e.clientY;
-    startTime = performance.now();
-    lockedAxis = null;
-    currentDx = 0;
-    suppressTapAfterDrag = false;
-  }
-
-  function onPointerMove(e) {
-    if (!pointerActive || e.pointerId !== pointerId) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    if (!lockedAxis) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      lockedAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-      if (lockedAxis === "x") {
-        hotStage.classList.add("is-dragging");
-        try { dragTarget.setPointerCapture(pointerId); } catch (_) {}
-      } else {
-        pointerActive = false;
-        return;
-      }
-    }
-
-    if (lockedAxis === "x") {
-      currentDx = dx;
-      suppressTapAfterDrag = Math.abs(dx) > 10;
-      // Subtle damped tactile feedback following the finger smoothly (max ±48px)
-      const damped = Math.sign(dx) * Math.min(Math.abs(dx) * 0.38, 48);
-      gsap.set(hotModelsLayer, { x: damped * 0.6 });
-      const activeSlide = slideEls[activeIndex];
-      if (activeSlide) {
-        const pct = (damped / Math.max(hotPanel.clientWidth, 1)) * 100 * 0.45;
-        gsap.set(activeSlide, { xPercent: pct });
-      }
-    }
-  }
-
-  function onPointerUp(e) {
-    if (!pointerActive || e.pointerId !== pointerId) return;
-    const elapsed = Math.max(performance.now() - startTime, 1);
-    const dx = currentDx;
-    const velocity = Math.abs(dx) / elapsed;
-    const wasHorizontal = lockedAxis === "x";
-
-    pointerActive = false;
-    pointerId = null;
-    lockedAxis = null;
-    hotStage.classList.remove("is-dragging");
-
-    if (wasHorizontal && (Math.abs(dx) >= SWIPE_THRESHOLD || (velocity >= VELOCITY_THRESHOLD && Math.abs(dx) >= 22))) {
-      // Clear tiny rubber-band offset immediately so the main GSAP timeline takes over seamlessly
-      gsap.set(hotModelsLayer, { x: 0 });
-      // Natural swipe UX: finger slides LEFT -> NEXT; finger slides RIGHT -> PREV
-      transitionHot(dx < 0 ? "next" : "prev");
-      setTimeout(() => { suppressTapAfterDrag = false; }, 120);
-      return;
-    }
-
-    if (wasHorizontal) {
-      resetDragVisuals(true);
-      setTimeout(() => { suppressTapAfterDrag = false; }, 120);
-    }
-  }
-
-  targets.forEach((el) => {
-    el.addEventListener("pointerdown", onPointerDown);
-    el.addEventListener("pointermove", onPointerMove);
-    el.addEventListener("pointerup", onPointerUp);
-    el.addEventListener("pointercancel", onPointerUp);
-  });
-
-  // Also allow keyboard Left/Right arrows when HOT is visible in viewport
+/* Keyboard Left/Right arrows when HOT is visible (touch/mouse drag sliding removed; tap only) */
+function initHotKeyboard() {
   window.addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea")) return;
     const rect = document.getElementById("hot").getBoundingClientRect();
@@ -1000,7 +885,7 @@ initComingSoonPopup();
 initFooter();
 initScrollSpy();
 initContactForm();
-initHotSwipe();
+initHotKeyboard();
 
 preloadImages(PRODUCTS.map((p) => p.image)).then(() => {
   applyAllSlotsInstant();

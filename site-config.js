@@ -4,10 +4,10 @@
    ========================================================================== */
 
 const SITE_CONFIG = {
-  brandName: "trial",
+  brandName: "demo",
   aboutLine:
     "Contemporary Indian silhouettes crafted in small batches for effortless everyday style.",
-  copyright: "© 2026 trial. All rights reserved.",
+  copyright: "© 2026 demo. All rights reserved.",
 
   // Replace these placeholders with your real details:
   phone: "+91 98765 43210",

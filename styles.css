@@ -23,6 +23,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -516,6 +517,13 @@ button {
   aspect-ratio: 1 / 1;
   width: auto;
   border-radius: 14px;
+  overflow: visible;
+}
+
+.featured-box-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
   border: 1px solid rgba(255, 255, 255, 0.78);
   background: rgba(250, 248, 244, 0.62);
   overflow: hidden;
@@ -535,6 +543,32 @@ button {
 
 .featured-box:hover img {
   transform: scale(1.05);
+}
+
+/* Subtle editorial side labels next to each zig-zag card */
+.fb-side-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 0.95vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2B2722;
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.fb-label-right {
+  left: calc(100% + 14px);
+  text-align: left;
+}
+
+.fb-label-left {
+  right: calc(100% + 14px);
+  text-align: right;
 }
 
 /* Alternating Left -> Right -> Left -> Right zig-zag spanning 0% -> 100% height */
@@ -593,20 +627,17 @@ button {
   height: 100%;
   background: var(--bg-stage);
   overflow: hidden;
-  touch-action: pan-y;
   user-select: none;
-  cursor: grab;
-}
-
-.hot-stage.is-dragging {
-  cursor: grabbing;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
 }
 
 .hot-models-layer {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  will-change: transform;
 }
 
 /* Each model image is rendered once and moved via GPU transform + blur only */
@@ -616,11 +647,23 @@ button {
   left: 0;
   display: block;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
   pointer-events: none;
   transform-origin: center bottom;
   will-change: transform, filter;
   backface-visibility: hidden;
+}
+
+.hot-model-item:focus,
+.hot-model-item:active,
+.stage-nav-btn:focus,
+.stage-nav-btn:active {
+  outline: none;
+  background-color: transparent;
 }
 
 .hot-model-item.is-clickable-queue {
@@ -670,7 +713,6 @@ button {
   height: 100%;
   background: #FFFFFF;
   overflow: hidden;
-  touch-action: pan-y;
 }
 
 .hot-slides-viewport {
@@ -1559,6 +1601,19 @@ button {
     max-width: 46%;
     aspect-ratio: 1 / 1;
     border-radius: 10px;
+  }
+
+  .fb-side-label {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+
+  .fb-label-right {
+    left: calc(100% + 7px);
+  }
+
+  .fb-label-left {
+    right: calc(100% + 7px);
   }
 
   .fb-1 {
