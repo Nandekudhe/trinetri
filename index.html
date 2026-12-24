@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>trial — Contemporary Editorial Fashion</title>
+
+  <!-- Fonts: high-contrast editorial serif for "trial" logo + Inter / Inter Tight for HOT UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Preload HOT model cutouts for zero-jank 60fps transitions -->
+  <link rel="preload" as="image" href="assets/hot_1.png" />
+  <link rel="preload" as="image" href="assets/hot_2.png" />
+  <link rel="preload" as="image" href="assets/hot_3.png" />
+  <link rel="preload" as="image" href="assets/hot_4.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- GLOBAL HEADER -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="brand-logo" aria-label="trial home">trial</a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active" data-section="home">HOME</a>
+      <a href="#hot" class="nav-link" data-section="hot">HOT</a>
+      <a href="#collections" class="nav-link" data-section="collections">COLLECTIONS</a>
+      <a href="#dynamic" class="nav-link" data-section="dynamic">DYNAMIC</a>
+      <a href="#contact" class="nav-link" data-section="contact">CONTACT</a>
+    </nav>
+
+    <div class="header-actions">
+      <form class="header-search" role="search" onsubmit="return false;">
+        <input
+          type="search"
+          aria-label="Search collections"
+          placeholder="Search collections..."
+          autocomplete="off"
+        />
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.6-3.6" stroke-linecap="round" />
+        </svg>
+      </form>
+
+      <button class="icon-btn bag-btn" id="bagBtn" type="button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 8h12l1 12H5L6 8z" stroke-linejoin="round" />
+          <path d="M9 8V6a3 3 0 016 0v2" stroke-linecap="round" />
+        </svg>
+        <span class="bag-badge" id="bagBadge" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME (warm sunlit plaster wall matching photo + TRINETRI headline) -->
+    <section class="section-home" id="home">
+      <img
+        src="assets/hero_trinetri.jpg"
+        alt="Editorial fashion model in blue floral lace-trim kurti co-ord holding a woven dark brown clutch bag"
+        class="hero-bg"
+      />
+      <div class="hero-content">
+        <h1 class="hero-title">TRINETRI</h1>
+        <a href="#hot" class="hero-cta">CHOOSE MY WARDOBE</a>
+      </div>
+    </section>
+
+    <!-- 2. HOT (comes first after HOME — 1440 x 822 proportional canvas + tap/swipe) -->
+    <section class="section-hot" id="hot" aria-label="Hot collection carousel">
+      <div class="hot-canvas" id="hotCanvas">
+        <!-- LEFT STAGE: 0 to 60.6% canvas width, #F7F7F7 -->
+        <div class="hot-stage" id="hotStage">
+          <div class="hot-models-layer" id="hotModelsLayer">
+            <!-- Model images injected / managed by app.js (one PNG per model reused in every slot) -->
+          </div>
+
+          <!-- Stationary controls overlaid cleanly above models -->
+          <button
+            type="button"
+            class="stage-nav-btn stage-prev"
+            id="hotPrevBtn"
+            aria-label="Previous look"
+          >PREV</button>
+
+          <button
+            type="button"
+            class="stage-nav-btn stage-next"
+            id="hotNextBtn"
+            aria-label="Next look"
+          >NEXT</button>
+        </div>
+
+        <!-- RIGHT PANEL: remaining 39.4% canvas width, #FFFFFF, filmstrip sliding -->
+        <div class="hot-panel" id="hotPanel">
+          <div class="hot-slides-viewport" id="hotSlidesViewport">
+            <!-- Product slides rendered by app.js for edge-to-edge filmstrip transition -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COLLECTIONS (edit products.js & images/products/ to add items) -->
+    <section class="section-collections" id="collections" aria-label="Our Best Collections">
+      <div class="collections-inner">
+        <h2 class="collections-heading">Our Best Collections</h2>
+        <div class="collections-grid" id="collectionsGrid">
+          <!-- Automatically rendered from products.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED / DYNAMIC (single-screen best-selling outfit + 4 detail boxes) -->
+    <section class="section-featured" id="dynamic" aria-label="Featured outfit details">
+      <div class="featured-stage" id="featuredStage">
+        <div class="featured-model-col">
+          <div class="featured-model-wrap">
+            <img
+              src="assets/featured_model.png"
+              alt="Featured outfit — black and gold elephant-print sleeveless kurti co-ord set with white sandals"
+              class="featured-model-img"
+            />
+            <div class="featured-floor-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="featured-cta-wrap">
+          <button type="button" class="featured-buy-btn js-coming-soon">GET NOW FOR ₹999</button>
+        </div>
+
+        <div class="featured-boxes featured-zigzag">
+          <div class="featured-box fb-1">
+            <img src="images/featured/detail-1.jpg" alt="Outfit detail 1" />
+          </div>
+
+          <div class="featured-box fb-2">
+            <img src="images/featured/detail-2.jpg" alt="Outfit detail 2" />
+          </div>
+
+          <div class="featured-box fb-3">
+            <img src="images/featured/detail-3.jpg" alt="Outfit detail 3" />
+          </div>
+
+          <div class="featured-box fb-4">
+            <img src="images/featured/detail-4.jpg" alt="Outfit detail 4" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT (placeholder) -->
+    <section class="section-contact" id="contact">
+      <div class="contact-inner">
+        <div class="contact-header">
+          <p class="contact-eyebrow">GET IN TOUCH</p>
+          <h2 class="contact-title">Contact</h2>
+          <p class="contact-subtitle">
+            Questions about sizing, orders, or showroom appointments.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="contactName">Name</label>
+            <input id="contactName" name="name" type="text" placeholder="Your name" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="How can we help?" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="contact-submit">SEND MESSAGE</button>
+            <span class="contact-feedback" id="contactFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <!-- Populated from site-config.js -->
+  </footer>
+
+  <!-- CART SIDE DRAWER -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">Your Cart</h2>
+      <button type="button" class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartItems">
+      <!-- Cart items rendered by app.js -->
+    </div>
+
+    <div class="cart-drawer-footer" id="cartFooter">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button type="button" class="cart-buy-all-btn js-coming-soon" id="cartBuyAllBtn">BUY ALL</button>
+    </div>
+  </aside>
+
+  <!-- COMING SOON POPUP -->
+  <div class="popup-backdrop" id="comingSoonModal" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle" aria-hidden="true">
+    <div class="popup-card">
+      <button type="button" class="popup-x-btn" id="popupXBtn" aria-label="Close popup">&times;</button>
+      <p class="popup-title" id="comingSoonTitle">Coming soon</p>
+      <button type="button" class="popup-close-btn" id="popupCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Editable footer/contact config -->
+  <script src="site-config.js"></script>
+  <!-- Collections product data (edit this file to add/update products) -->
+  <script src="products.js"></script>
+  <!-- GSAP 3 + CustomEase -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
